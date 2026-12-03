@@ -1,5 +1,5 @@
 package deliveryservice;
-
+import java.util.Map;
 import java.util.ArrayList;
 
 /**
@@ -26,6 +26,15 @@ public class FoodQueueController
 
 
     // ~ Public Methods ........................................................
+   
+    /**
+     * getter for menu
+     * @return menu and category
+     */
+    public Map<String, String> getMenu() {
+        return model.getMenu();
+    }
+    
     /**
      * submits a new order. Validation errors are thrown as
      * IllegalArgumentException by the model.

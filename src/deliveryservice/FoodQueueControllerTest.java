@@ -44,7 +44,7 @@ public class FoodQueueControllerTest
         Order order = controller.submitOrder("Pancakes", "Breakfast", false);
         assertNotNull(order);
         assertEquals("Pancakes", order.getFoodName());
-        assertEquals("Breakfast", order.getCategory());
+        assertEquals("breakfast", order.getCategory());
     }
 
     /**
@@ -80,7 +80,7 @@ public class FoodQueueControllerTest
     public void testGetOrderStatusPendingForNewOrder()
     {
         Order order = controller.submitOrder("Pancakes", "Breakfast", false);
-        assertEquals("pending", controller.getOrderStatus(order.getOrderNumber()));
+        assertEquals("PENDING", controller.getOrderStatus(order.getOrderNumber()));
     }
 
     /**
@@ -108,9 +108,9 @@ public class FoodQueueControllerTest
     @Test
     public void testProcessNextOrderCompletesFirstInLine()
     {
-        Order first = controller.submitOrder("Pancakes", "Breakfast", false);
-        controller.submitOrder("Smoothie", "Drinks", false);
-
+        Order first = controller.submitOrder("Pancakes", "breakfast", false);
+        controller.submitOrder("Smoothie", "drinks", false);
+        controller.startNextOrder();
         Order processed = controller.processNextOrder();
         assertEquals(first.getOrderNumber(), processed.getOrderNumber());
         assertEquals(1, controller.viewPendingOrders().size());
@@ -123,9 +123,10 @@ public class FoodQueueControllerTest
     @Test
     public void testProcessNextOrderSetsCompletedStatus()
     {
-        Order first = controller.submitOrder("Pancakes", "Breakfast", false);
+        Order first = controller.submitOrder("Pancakes", "breakfast", false);
+        controller.startNextOrder();
         controller.processNextOrder();
-        assertEquals("completed", controller.getOrderStatus(first.getOrderNumber()));
+        assertEquals("COMPLETED", controller.getOrderStatus(first.getOrderNumber()));
     }
 
         /**
@@ -134,8 +135,8 @@ public class FoodQueueControllerTest
     @Test
     public void testGetOrderCategoryReturnsCategory()
     {
-        Order order = controller.submitOrder("Smoothie", "Drinks", false);
-        assertEquals("Drinks", controller.getOrderCategory(order.getOrderNumber()));
+        Order order = controller.submitOrder("Smoothie", "drinks", false);
+        assertEquals("drinks", controller.getOrderCategory(order.getOrderNumber()));
     }
 
     /**
@@ -168,9 +169,9 @@ public class FoodQueueControllerTest
     @Test
     public void testGetOrderPositionUpdatesAfterProcessing()
     {
-        controller.submitOrder("Pancakes", "Breakfast", false);
-        Order b = controller.submitOrder("Smoothie", "Drinks", false);
-
+        controller.submitOrder("Pancakes", "breakfast", false);
+        Order b = controller.submitOrder("Smoothie", "drinks", false);
+        controller.startNextOrder();
         controller.processNextOrder();
         assertEquals(1, controller.getOrderPosition(b.getOrderNumber()));
     }
@@ -223,11 +224,11 @@ public class FoodQueueControllerTest
     @Test
     public void testGetWaitingOrderCountAfterSubmitAndProcess()
     {
-        controller.submitOrder("Pancakes", "Breakfast", false);
-        controller.submitOrder("Smoothie", "Drinks", false);
-        controller.submitOrder("Waffles", "Breakfast", false);
+        controller.submitOrder("Pancakes", "breakfast", false);
+        controller.submitOrder("Smoothie", "drinks", false);
+        controller.submitOrder("Waffles", "breakfast", false);
         assertEquals(3, controller.getWaitingOrderCount());
-
+        controller.startNextOrder();
         controller.processNextOrder();
         assertEquals(2, controller.getWaitingOrderCount());
     }

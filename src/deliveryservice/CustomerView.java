@@ -1,5 +1,6 @@
 package deliveryservice;
-
+import java.util.Map;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -55,49 +56,62 @@ public class CustomerView
      * Prompts the customer for food name and category and submits the
      * order[cite: 4, 6].
      */
-    private void submitOrderPrompt()
-    {
-        System.out.print("Enter food name: ");
-        String foodName = scanner.nextLine().trim();
+    private void submitOrderPrompt() {
+        Map<String, String> menu = controller.getMenu();
 
-        System.out.print(
-            "Enter food category (e.g., Drinks, Breakfast, Lunch, Dinner, Dessert): ");
-        String category = scanner.nextLine().trim();
+        ArrayList<String> foodItems =
+            new ArrayList<>(menu.keySet());
 
-        try
-        {
-            // Sends request to controller/model[cite: 6, 8]
-            Order order = controller.submitOrder(foodName, category, false);
-            if (order == null)
-            {
-                System.out.println("This order already exists.");
-                System.out.print("Do you want to submit it anyway? (yes/no): ");
+        System.out.println("\n--- Food Menu ---");
+
+        for (int i = 0; i < foodItems.size(); i++) {
+            String food = foodItems.get(i);
+
+            System.out.println((i + 1) + ". " + food
+                + " (" + menu.get(food) + ")");
+        }
+
+        System.out.println("0. Cancel");
+        System.out.print("Select a food item: ");
+
+        try {
+            int choice = Integer.parseInt(scanner.nextLine().trim());
+
+            if (choice == 0) {
+                return;
+            }
+
+            if (choice < 1 || choice > foodItems.size()) {
+                System.out.println("Invalid menu selection.");
+                return;
+            }
+
+            String foodName = foodItems.get(choice - 1);
+            String category = menu.get(foodName);
+
+            Order order = controller.submitOrder(
+                foodName, category, false);
+
+            if (order == null) {
+                System.out.print("Duplicate order. Confirm? (Y/N): ");
 
                 String confirmation = scanner.nextLine().trim();
-                if (confirmation.equalsIgnoreCase("yes"))
-                {
-                    order = controller.submitOrder(foodName, category, true);
-                }
-                else
-                {
-                    System.out.println("Order submission cancelled.");
+
+                if (confirmation.equalsIgnoreCase("Y")) {
+                    order = controller.submitOrder(
+                        foodName, category, true);
+                } else {
+                    System.out.println("Order cancelled.");
                     return;
                 }
             }
-            if (order != null)
-            {
-                System.out.println("Order successfully submitted!");
-                System.out
-                    .println("Your Order Number: " + order.getOrderNumber());
-            }
-        }
-        catch (
 
-        IllegalArgumentException e)
-        {
-            // Handles missing fields or validation errors
-            System.out.println("Error: " + e.getMessage());
-            System.out.println("Please complete the required fields.");
+            System.out.println("Order successfully submitted!");
+            System.out.println("Order Number: "
+                + order.getOrderNumber());
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid input: " + e.getMessage());
         }
     }
 

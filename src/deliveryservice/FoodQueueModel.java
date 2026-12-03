@@ -1,5 +1,6 @@
 package deliveryservice;
-
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.ArrayList;
 
 /**
@@ -15,6 +16,7 @@ public class FoodQueueModel
     private OrderQueue orderQueue;
     private ArrayList<Order> completedOrders;
     private int nextOrderNumber;
+    private Map<String, String> menu;
 
     // ~ Constructors ..........................................................
     /**
@@ -25,10 +27,34 @@ public class FoodQueueModel
         orderQueue = new OrderQueue();
         completedOrders = new ArrayList<>();
         nextOrderNumber = 1;
+        
+        menu = new LinkedHashMap<>();
+
+        menu.put("Coffee", "drinks");
+        menu.put("Tea", "drinks");
+        menu.put("Pancakes", "breakfast");
+        menu.put("Omelette", "breakfast");
+        menu.put("Burger", "lunch");
+        menu.put("Sandwich", "lunch");
+        menu.put("Steak", "dinner");
+        menu.put("Pasta", "dinner");
+        menu.put("Cake", "dessert");
+        menu.put("Ice Cream", "dessert");
     }
 
 
     // ~Public Methods ........................................................
+   
+    /**
+     * Returns a copy of the food menu.
+     * @return available food items and categories
+     */
+    public Map<String, String> getMenu() {
+        return new LinkedHashMap<>(menu);
+    }
+ 
+    
+    
     /**
      * adds order to model
      * 
