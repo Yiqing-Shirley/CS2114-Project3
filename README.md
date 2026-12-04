@@ -56,31 +56,10 @@ We tested the model directly using JUnit tests, and all tests passed. This shows
 
 - **Order Processing:** The current system processes one order at a time using FIFO ordering. It does not support preparing multiple orders simultaneously.
 
-### What Still Needs Work
+### What Completed for D5
 - **Final Presentation:** Prepare and rehearse a three-minute demo showing order submission, duplicate confirmation, estimated waiting time, and employee order processing.
 
 - **Deferred Features:** Delivery Tracking and Membership Priority are not implemented in the current version.
-
-## Next Steps
-
-### Remaining Work 
-
-**Priority 1: Improve Customer Order Submission**
-- Ask customers to select a food category before placing an order.
-- Display a predefined menu based on the selected category.
-- Allow customers to select food items from the menu instead of entering arbitrary food names.
-- Validate the selected food item to prevent invalid orders.
-- Expected Changes: `CustomerView.java`, `FoodQueueModel.java`, `FoodQueueController.java`, and `FoodQueueModelTest.java`.
-
-**Priority 2: Lightning Demo and Slides**
-- Prepare a live demo showing the MVP, Estimated Waiting Time, and bad-input handling.
-- Create slides covering the system diagram, design changes, MVC reflection.
-- Owner: All team members.
-
-**Priority 3: Final Submission**
-- Each team member writes an individual reflection on MVC.
-- Submit the final source code, tests, README, and individual writeups.
-- Owner: Final Submission Yiqing, Individual writesups all members.
 
 
 ### Stretch Goal Status
@@ -138,6 +117,7 @@ We tested the model directly using JUnit tests, and all tests passed. This shows
 | `OrderTest.java` | Anna, Yiqing | Wrote tests for order properties and status changes. |
 | `OrderQueueTest.java` | Anna, Yiqing | Implemented queue tests; Yiqing added interleaved enqueue and dequeue tests to verify FIFO ordering. |
 | `FoodQueueModelTest.java` | Aleysa, Yiqing | Aleysa added estimated waiting time and new method tests; Yiqing added additional tests and supported integration testing. |
+| `Presentation Preparation` | Aleysa, Yiqing, Anna, Irmuun | Everyone contributed to making presesntation slides.|
 
 
 ## GenAI Note
